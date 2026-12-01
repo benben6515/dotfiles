@@ -1,0 +1,15 @@
+{
+  "place": "none",
+  "title": "Tmux prefix",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 64,
+    "width": 520,
+    "height": 420
+  },
+  "cloned_from": {
+    "name": "tmux-prefix",
+    "version": "0.1.13"
+  }
+}
