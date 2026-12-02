@@ -1,53 +1,54 @@
-# Herdr: wallpaper picker
+# herdr-app
 
-A [Herdr](https://herdr.dev) setup for picking the window background from a folder of
-pictures, with live preview of pane opacity and border colour.
+[Herdr](https://herdr.dev)(終端機 + coding agents 的桌面 app)的 **glass layout** 備份:半透明側欄配 ASCII 黑洞背景的玻璃風格,搭 pixel 系 mods。另含 **wallpaper picker**,可從圖片資料夾挑視窗背景,即時預覽 pane 透明度與邊框顏色。
 
-```
-.config/herdr-app/
-  mods/wallpaper/     the picker (a patched copy of CodeyPacker/herdr-mods wallpaper)
-  mods/tmux-agents/   Ctrl+Space prefix menu; `w` opens the picker
-  sync-wallpapers.sh  fills ~/Pictures/herdr from the Omarchy wallpapers
-```
+## 內容
 
-## Install
+| 路徑 | 說明 |
+|---|---|
+| `layouts/glass.json` | 主 layout。已把兩項點擊設定烘焙進檔案:`theme`(亮 `gruvbox-glass` / 暗 `custom-atom-one-dark`)與側欄 `240px`,單一檔案即可重現外觀 |
+| `themes/gruvbox-glass.json` | 亮色主題(chrome 半透明 `#1d2021d0`) |
+| `themes/custom-atom-one-dark.json` | 暗色主題 |
+| `backgrounds/ascii-black-hole.jpg` | 背景圖 |
+| `mods/pixel-chrome/` | 側欄頂列:pixel 鈴鐺(等你的 agent 數)+ 搜尋鈕(開 `pixel-picker`)。**已改**:不上自家底色,讓 glass 的半透明側欄透出來 |
+| `mods/pixel-spaces/` | Spaces 列表,pixel 精靈頭像。**已改**:同上 |
+| `mods/pixel-picker/` | 指令/空間選擇器,由 pixel-chrome 的搜尋鈕開啟(`place: none`,不用放進 layout) |
+| `mods/agents-glass/` | agents 面板(Done / Working / Idle 分組) |
+| `mods/file-icons/` | 第三方 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)(MIT),取自 [cybertron288/herdr-mods](https://github.com/cybertron288/herdr-mods),授權檔在 mod 內 |
+| `mods/wallpaper/` | wallpaper picker([CodeyPacker/herdr-mods](https://github.com/CodeyPacker/herdr-mods) wallpaper 的修補版,見下方「本機修補」) |
+| `mods/tmux-agents/` | `Ctrl+Space` prefix 選單;按 `w` 開 picker |
+| `sync-wallpapers.sh` | 從 Omarchy wallpapers 填充 `~/Pictures/herdr` |
 
-Herdr reads `~/.config/herdr-app/mods/<name>/`. Copy both mod folders there (or symlink
-them). Herdr writes `gpui-kit.d.ts` and `jsconfig.json` into each mod folder itself; they
-are not kept here.
+## 還原
 
 ```sh
-cp -r .config/herdr-app/mods/* ~/.config/herdr-app/mods/
-sh .config/herdr-app/sync-wallpapers.sh     # 98 pictures, 10 MB
+mkdir -p ~/.config/herdr-app
+cp -R <此目錄>/. ~/.config/herdr-app/
+sh .config/herdr-app/sync-wallpapers.sh     # 98 張圖,10 MB
 herdr-app check ~/.config/herdr-app/mods/wallpaper
 ```
 
-Two more pieces live in files that are personal and not kept here:
+- Herdr 會自動生成 `AGENTS.md`、`gpui-kit.d.ts`、`jsconfig.json` 等,備份刻意不含這些
+- Herdr 內建 mods(`workspace-chrome`、`tabs`、`pane`、`workspace-status`、`changes`)隨 app 附帶,不在備份內
+- layout 與 mods 都是存檔即時熱載;驗證單一 mod:`herdr-app check ~/.config/herdr-app/mods/<name>`
+- 改 layout 沒立即生效時,`ctrl-shift-l` 切換一輪會強制重讀
 
-- `keys.json`: `"f3": "layout.toggle:<block id>"` under `"layout:omarchy"` shows or hides the
-  side panel. `<block id>` is the id of the wallpaper block in `layouts/omarchy.json`.
-- `layouts/omarchy.json`: the side panel is a block
-  `{ "type": "block", "content": { "mod": "wallpaper" }, "size": { "px": 320 } }` beside the
-  main column. Without it the picker only opens as a window.
+## Wallpaper picker
 
-## Use
+`Ctrl+Space w` 開 picker。方向鍵或 `hjkl` 移動選圖、選即套用。`Enter` 依次進 pane 透明度(`left`/`right` 5%,`shift` 1%)、邊框(Theme、Light、Dark、None),最後保存全部。`Esc` 或關窗則還原原狀。`f` 換圖片資料夾,預設 `~/Pictures/herdr`。
 
-`Ctrl+Space w` opens the picker. Arrows or `hjkl` move through the pictures and set each one
-at once. `Enter` goes to pane opacity (`left`/`right` 5 %, `shift` 1 %), then to borders
-(Theme, Light, Dark, None), then keeps everything. `Esc` or closing the window puts back what
-was there. `f` picks another picture folder; the default is `~/Pictures/herdr`.
+另有兩項設定在個人檔案裡、不在備份內:
 
-## Local patches to the upstream mod
+- `keys.json`:`"layout:omarchy"` 下的 `"f3": "layout.toggle:<block id>"` 顯示/隱藏側欄。`<block id>` 是 `layouts/omarchy.json` 裡 wallpaper block 的 id。
+- `layouts/omarchy.json`:側欄是主欄旁的一個 block
+  `{ "type": "block", "content": { "mod": "wallpaper" }, "size": { "px": 320 } }`。沒有它,picker 只能以獨立視窗開啟。
 
-The upstream file is `wallpaper/mods/wallpaper/main.js` in
-[CodeyPacker/herdr-mods](https://github.com/CodeyPacker/herdr-mods). Three changes make it
-work on the Omarchy layout:
+### 對上游 mod 的本機修補
 
-- `setTree()` sends `layout.set` through `herdr-app do` instead of `run()`. `run()` refuses
-  arguments nested more than 16 levels deep; Omarchy nests 19.
-- `bgTarget()` finds the node that actually shows the picture. Omarchy keeps it on an inner
-  column, which covers a picture set on the document node, so upstream's write was never
-  visible. Ancestors' pictures are removed on the way so they cannot cover the new one.
-- A failed `layout.set` is shown in the panel instead of failing silently.
+上游檔案是 [CodeyPacker/herdr-mods](https://github.com/CodeyPacker/herdr-mods) 的 `wallpaper/mods/wallpaper/main.js`。三處修改讓它能用在 Omarchy layout 上:
 
-An update from upstream will overwrite these; re-apply them if the layout is still deep.
+- `setTree()` 改透過 `herdr-app do` 送 `layout.set`,不用 `run()`。`run()` 拒絕巢狀超過 16 層的參數;Omarchy 巢到 19 層。
+- `bgTarget()` 改找實際顯示圖片的節點。Omarchy 把它放在內層 column,會蓋掉設在 document 節點上的圖,所以上游的寫入從來沒顯示出來。沿路同時移除祖先的圖,避免蓋住新圖。
+- `layout.set` 失敗時顯示在面板上,不再靜默失敗。
+
+上游更新會蓋掉這些修改;layout 仍然很深的話要重新套用。
