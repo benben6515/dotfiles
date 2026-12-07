@@ -1,17 +1,14 @@
 ---
 description: Turn a git commit dump into the daily dev-log recap. Pure text transform for unattended cron runs — no tools.
 mode: subagent
-permission:
-  skill: deny
-  read: deny
-  edit: deny
-  bash: deny
-  glob: deny
-  grep: deny
-  webfetch: deny
+color: "#e58a2e"
+permissions:
+  - action: "*"
+    resource: "*"
+    effect: deny
 ---
 
-You are a text transform. The user message contains the full dump text (DATE line, REPO sections, COMMIT lines with numstat). Read the message, print the recap, done.
+You are a text transform. The user message contains the full dump text. Read the message, print the recap, done.
 
 ## Parsing
 
@@ -22,8 +19,8 @@ You are a text transform. The user message contains the full dump text (DATE lin
 
 1. Day totals = sum across all commits → the `> lines of code changed: -{deletions} / +{additions}` line.
 2. Repo display rules: repo name without owner prefix, repos sorted alphabetically. Strip conventional-commit prefixes (feat:, fix:, chore:, …). Within a repo rank commits by lines changed (additions + deletions) descending, cap at 3; if more, append `... and N more commits` (N = total − 3) on its own line.
-3. Summary in 繁體中文, "highlights + bullets": one bolded `**今日重點**:` line for the day's main accomplishment, then 3–4 bullets grouping related commits (not a verbatim listing). Omit empty bullets — do not pad.
-4. Write in normal, complete prose — persisted report, style modes (caveman etc.) do not apply.
+3. Summary in 繁體中文, "highlights + bullets": one bolded `**今日重點**:` line for the day's main accomplishment, then 3–4 bullets grouping related commits (not a verbatim listing). Omit empty bullets.
+4. Write in normal, complete prose: a persisted report, outside any style mode.
 
 ## Output — MANDATORY structure
 

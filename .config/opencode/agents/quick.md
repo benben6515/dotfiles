@@ -1,6 +1,7 @@
 ---
 description: Quick Q&A primary agent. No shell, no skills.
 mode: primary
+color: "#dbbc7f"
 permissions:
   - action: skill
     resource: "*"
