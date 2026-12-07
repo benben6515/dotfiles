@@ -11,4 +11,6 @@ find "$src" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -i
   theme=$(basename "$(dirname "$f")")
   cp "$f" "$dest/$theme - $(basename "$f")"
 done
+# The picker's "no wallpaper" picture: fully clear, so the blurred desktop shows through (window_blur).
+cp "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/backgrounds/transparent.png" "$dest/"
 echo "$(ls "$dest" | wc -l | tr -d ' ') pictures in $dest"
