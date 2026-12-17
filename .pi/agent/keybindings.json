@@ -1,0 +1,22 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+
+  "app.session.new": "ctrl+shift+n",
+  "app.session.resume": "ctrl+shift+l",
+  "app.session.tree": "ctrl+shift+t",
+
+  "app.editor.external": ["ctrl+g", "alt+e"],
+
+  "app.tools.expand": "alt+o",
+
+  "tui.altScreen.search": ["ctrl+shift+f", "super+f"],
+  "tui.altScreen.top": ["ctrl+home", "ctrl+g"],
+  "tui.altScreen.bottom": ["ctrl+end", "ctrl+alt+g"],
+  "tui.altScreen.pageUp": ["pageUp", "ctrl+alt+b"],
+  "tui.altScreen.pageDown": ["pageDown", "ctrl+alt+f"],
+  "tui.altScreen.halfPageUp": "ctrl+alt+u",
+  "tui.altScreen.halfPageDown": "ctrl+alt+d",
+
+  "tui.select.up": ["up", "ctrl+p"],
+  "tui.select.down": ["down", "ctrl+n"]
+}

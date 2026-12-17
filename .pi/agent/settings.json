@@ -1,0 +1,30 @@
+{
+  "lastChangelogVersion": "1.10.0",
+  "theme": "dark",
+  "defaultProvider": "zai",
+  "defaultModel": "glm-5.3-flash",
+  "packages": [
+    "npm:pi-mcp-adapter",
+    "npm:pi-web-access",
+    "npm:pi-subagents",
+    "npm:cc-safety-net",
+    "npm:@plannotator/pi-extension",
+    "npm:pi-open-tui",
+    "npm:modern-web-guidance",
+    "npm:pi-leader-key"
+  ],
+  "defaultThinkingLevel": "high",
+  "enableSkillCommands": true,
+  "tuiMode": "fullscreen",
+  "hideThinkingBlock": true,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.10"
+  },
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "fullscreenExitOutput": "transcript"
+}

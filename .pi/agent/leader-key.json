@@ -1,0 +1,11 @@
+{
+  "leaderKey": "ctrl+o",
+  "leaderTimeoutMs": 3000,
+  "sequenceTimeoutMs": 400,
+  "editorEffect": "grayedOut",
+  "bindings": {
+    "r": { "command": "/reload" },
+    "c": { "action": "compact" },
+    "m": { "command": "/model" }
+  }
+}
